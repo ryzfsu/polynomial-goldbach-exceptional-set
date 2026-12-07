@@ -65,9 +65,11 @@ sources:
   - title: "An exceptional set for sums of polynomial primes of adjacent degrees"
     authors: ["Ruiyi Zhang"]
     type: "paper"
-    relationship: "formalizes"
+    id: "https://doi.org/10.5281/zenodo.24946072"
     license: "CC-BY-4.0"
-    location: "https://github.com/ryzfsu/polynomial-goldbach-exceptional-set"
+    location: "https://zenodo.org/records/24946073"
+    relationship: "formalizes"
+    note: "The paper is published on Zenodo; this package formalizes its Theorem 1.1."
 
 alignment:
   namespace: "AdjacentDegreeExceptionalSet"

@@ -2,7 +2,7 @@
 
 Ruiyi Zhang
 
-DOI: Pending Zenodo reservation.  
+DOI: [10.5281/zenodo.24946072](https://doi.org/10.5281/zenodo.24946072)  
 Lean: [source and build instructions](lean/README.md).
 
 The paper counts the exceptions to an adjacent-degree prime sum over the field with three elements. The Lean formalization proves the bound with explicit constants for every degree in the theorem.
@@ -30,14 +30,17 @@ The formalization uses Lean 4.35.0 and the Mathlib revision pinned in the manife
 
 ## Citation
 
-Ruiyi Zhang (2026). *An exceptional set for sums of polynomial primes of adjacent degrees*.
+Ruiyi Zhang (2026). *An exceptional set for sums of polynomial primes of adjacent degrees*. Preprint, Zenodo. https://doi.org/10.5281/zenodo.24946072
 
 ```bibtex
 @misc{zhang2026exceptionalpolynomial,
   author = {Zhang, Ruiyi},
   title = {An exceptional set for sums of polynomial primes of adjacent degrees},
   year = {2026},
-  url = {https://github.com/ryzfsu/polynomial-goldbach-exceptional-set}
+  publisher = {Zenodo},
+  note = {Preprint},
+  doi = {10.5281/zenodo.24946072},
+  url = {https://doi.org/10.5281/zenodo.24946072}
 }
 ```
 
