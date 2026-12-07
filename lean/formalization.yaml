@@ -1,0 +1,77 @@
+version: "v0.4"
+
+project:
+  name: "An exceptional set for sums of polynomial primes of adjacent degrees"
+  description: >-
+    For each natural number n ≥ 2, let E(n) be the number of monic
+    polynomials F of degree n over F₃ for which no ordered pair of monic
+    irreducible polynomials of degrees n − 1 and n, respectively, sums to F.
+    Then E(n) ≤ min(3^n, 3^90 n³ √(3^n)).
+
+    Background. Pollack (IJNT 2011, Theorem 1.2) obtains an exceptional set of
+    square-root size for sums c1 P + c2 Q of two primes of the same degree with
+    fixed nonzero scalars, over finite fields including odd characteristic.
+    Bender and Pollack (arXiv:0912.1702, Theorem 1.1) treat monic summands of
+    adjacent degrees over odd fields and give a pointwise asymptotic in a range
+    where the field grows. Effinger and Hayes give the classical additive theory
+    over polynomial rings. This work fixes the field with three elements and
+    both leading coefficients equal to one, and proves an exceptional-set bound
+    of square-root size with explicit constants for every degree n >= 2.
+  authors: ["Ruiyi Zhang"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Ruiyi Zhang"]
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11T55", "11P32"]
+
+status:
+  scope: >-
+    AdjacentDegreeExceptionalSet.exceptional_set_sqrt_bound proves Theorem 1.1.
+    The solution uses no placeholders. The independently compiled Challenge
+    contains one deliberate theorem placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "AdjacentDegreeExceptionalSet.exceptional_set_sqrt_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Codex"
+      tool_setup: >-
+        Codex assisted with the Lean formalization and its correspondence
+        with the manuscript.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Claude Code (Claude Opus 5.5), Antigravity (Gemini), and Codex
+    (GPT-6.2 Astra) independently reviewed the mathematical manuscript
+    and its correspondence with the Lean statement in rounds 2 and 3.
+    All three reported no mathematical issues in both rounds.
+
+related_formalizations:
+  - id: "https://github.com/ryzfsu/hayes-characters-square-root-bound"
+    relationship: "builds-on"
+    note: "Bundled subset of the Hayes character moment bound (An elementary proof of a square-root bound for Hayes characters, https://doi.org/10.5281/zenodo.24936052)."
+
+sources:
+  - title: "An exceptional set for sums of polynomial primes of adjacent degrees"
+    authors: ["Ruiyi Zhang"]
+    type: "paper"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    location: "https://github.com/ryzfsu/polynomial-goldbach-exceptional-set"
+
+alignment:
+  namespace: "AdjacentDegreeExceptionalSet"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "AdjacentDegreeExceptionalSet.exceptional_set_sqrt_bound"
+      module: "Solution"

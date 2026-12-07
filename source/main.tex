@@ -1,0 +1,198 @@
+\documentclass[11pt]{amsart}
+\usepackage{fullpage}
+\usepackage{amssymb,mathtools,xurl,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\decl}[1]{\textup{\footnotesize\def\UrlBreaks{\do\.\do\_}(\nolinkurl{#1})}}
+\setlength{\emergencystretch}{5em}
+\hypersetup{pdftitle={An exceptional set for sums of polynomial primes of adjacent degrees},pdfauthor={Ruiyi Zhang}}
+\begin{document}
+\title[Exceptional polynomial Goldbach targets]{An exceptional set for sums of polynomial primes of adjacent degrees}
+\author{Ruiyi Zhang}
+\address{Independent Researcher, Columbia, Maryland, USA}
+\email{ryzfsu@gmail.com}
+\date{December 6, 2026}
+\subjclass[2020]{Primary 11T55, 11P32}
+\keywords{polynomial Goldbach problem, exceptional set, Hayes characters}
+\begin{abstract}
+Consider the monic polynomials of degree $n\ge2$ over the field of three elements. At most $3^{90}n^3 3^{n/2}$ of them fail to be a sum of monic irreducibles of degrees $n-1$ and $n$. The proof compares a weighted representation count with a principal term that is bounded below, and bounds the difference in mean square. The proof is checked in Lean~4 using only the standard axioms.
+\end{abstract}
+\maketitle
+\section{The exceptional set}
+Write $\mathcal M_j$ for the monic polynomials of degree $j$ in $\F[t]$, and $\mathcal P_j$ for the irreducibles among them. For $F\in\mathcal M_n$ put
+\[
+ R(F)=\#\{P\in\mathcal P_{n-1}:F-P\in\mathcal P_n\},
+ \qquad E_n=\{F\in\mathcal M_n:R(F)=0\}.
+\]
+The degrees distinguish the two primes. Once $P$ is chosen, $F-P$ is monic of degree $n$.
+Names in parentheses are the corresponding declarations in the Lean formalization.
+\begin{theorem}\label{th:main}
+For every integer $n\ge2$,
+\[
+ |E_n|\le\min\{3^n,\ 3^{90}n^3\sqrt{3^n}\}.
+\]
+\end{theorem}
+Dividing by the $3^n$ possible targets gives an exceptional proportion at most $3^{90}n^3 3^{-n/2}$.
+
+Pollack \cite[Theorem~1.2]{P} obtains the square-root scale for sums $c_1P+c_2Q$ over finite fields, including fields of odd characteristic. There both prime polynomials have the same degree, and the nonzero scalars are fixed. Bender and Pollack \cite[Theorem~1.1]{BP} study monic summands of adjacent degrees over fields of odd order. They give a pointwise asymptotic in a range where the field grows. For the classical additive theory over polynomial rings see Effinger and Hayes \cite{EH}. Here both leading coefficients are one and the field has three elements.
+
+The idea is to compare a weighted count of representations with its expected size. We write the count as a convolution and expand it by the Fourier transform. Frequencies close to rationals with small denominators give a principal term, and this term is bounded below for every target. The other frequencies give an error, which Parseval's identity and the Hayes character estimate control on average over the targets. At a target with no representation the error must cancel the whole principal term, so the mean-square bound leaves room for only a few such targets.
+
+\section{Prime weights and the character estimate}
+For $j\ge1$, give a polynomial weight $j$ if it belongs to $\mathcal P_j$ and weight zero otherwise. Write this weight as $w_j$. For $F\in\mathcal M_n$ the weighted count is
+\begin{equation}\label{eq:weight}
+ \sum_{P\in\mathcal M_{n-1}} w_{n-1}(P)w_n(F-P)
+ = n(n-1)R(F).
+\end{equation}
+Each contributing pair supplies the same weight. Thus the zeros of the weighted count are exactly $E_n$.
+
+We use the following character estimate. A Hayes class records a residue modulo a monic $M$ and the first $\ell$ coefficients after the leading one. Missing coefficients are read as zero. For a monic polynomial $P$ of degree $j$, these coefficients form the unit $T^jP(1/T)\bmod T^{\ell+1}$ with constant term one. Call the product of the group of such units with $(\F[t]/(M))^\times$ the Hayes group. A character of this group is extended by zero when the residue of $P$ is a nonunit. Both components respect multiplication, since the reversed polynomials multiply and reduction respects products. A product has unit residue exactly when both factors do, so the extension is completely multiplicative. Write its value on a monic $P$ as $\chi(P)$.
+
+\smallskip\noindent\textbf{(F1).}
+For every monic $M$, every $\ell\ge0$ and every nontrivial such character,
+\[
+ \sum_{j\ge0}\left(\sum_{P\in\mathcal M_j}\chi(P)\right)z^j
+ =\prod_{i=1}^s(1-\gamma_i z),\qquad
+ |\gamma_i|\le\sqrt3.
+\]
+Here $s\le\max\{\deg M+\ell-1,0\}$, and the identity includes degree zero. For Weil’s Riemann hypothesis see Bombieri \cite[\S I, p.~234, (1)--(3)]{Bombieri}. Gorodetsky attributes the character form to Rhin \cite[Chapitre~2]{Rhin} and gives the factorization and inverse-root bound in \cite[\S3, (3.5)--(3.7)]{G}. Zhang \cite{ZhangHayes} gives an elementary proof of this estimate. The accompanying Lean formalization proves this estimate \decl{AdjacentDegreeExceptionalSet.MomentBounds.weilHayes_moment_bound}.
+\section{Fourier analysis and the principal spectrum}
+
+Assume $n\ge180$, put $m=n-1$ and $D=\lfloor(n-1)/2\rfloor$, and write $X=3^n$ and $Y=3^m$. Let $V$ be the additive group of polynomials of degree below $n$. For $j=m,n$ define $a_j(x)=w_j(t^j+x)$ on $V$. The function $a_m(y)$ vanishes when $\deg y=m$, since $t^m+y$ then fails to be monic of degree $m$. Set $x_F=F-t^n-t^m$. Then $(a_n*a_m)(x_F)=n(n-1)R(F)$, since setting $P=t^m+y$ in the convolution gives the other summand $F-P$.
+
+Fix a nontrivial additive character $\psi$ of $\F$. Each character of $V$ has a unique form $x\mapsto e(\alpha x)$. Here $\alpha=\sum_{i=1}^n\alpha_i t^{-i}$ and $e(\xi)=\psi([t^{-1}]\xi)$. The Fourier transform uses this positive sign. The inverse uses the negative sign and the factor $X^{-1}$. In particular,
+\[
+ \widehat a_j(\alpha)=\sum_{P\in\mathcal P_j}j\, e\big(\alpha(P-t^j)\big).
+\]
+The two degrees use the same dual group.
+
+Use $|\xi|=3^{\deg\xi}$ on Laurent series, with $|0|=0$. Each $\alpha$ has a unique reduced center $A/G$ with $G$ monic, $d=\deg G\le D$, $\deg A<d$, and
+\[
+ |\beta|\le3^{-D-d-1},\qquad \beta=\alpha-A/G.
+\]
+The center with denominator one is zero. To find the center, choose a nonzero polynomial of degree at most $D$. Require that the first $D$ negative coefficients of its product with $\alpha$ vanish. These are $D$ homogeneous equations on $D+1$ coefficients. Take the polynomial part of the product as numerator and the chosen polynomial as denominator. Reduce the fraction and normalize its denominator. The radius bound follows first for the unreduced denominator and then for the reduced one. Since $|\alpha|<1$ and $|\beta|<1$, the ultrametric inequality gives $|A/G|<1$. Hence $\deg A<d$, with $\deg 0=-\infty$. Distinct reduced fractions of denominator degrees $d,d'$ have distance at least $3^{-d-d'}$. Both radii are strictly smaller than this distance. The formalization carries out this construction on finite truncations \decl{AdjacentDegreeExceptionalSet.Exceptional.ball_partition}.
+
+Let $\ell=j-D-d$. For a monic $P$ of degree $j$, $e(AP/G)$ depends on $P\bmod G$. The value $e(\beta P)$ depends on the next $\ell$ coefficients after the leading one. All primes of degree $j$ are coprime to $G$ because $d<j$. On the Hayes group the combined phase has modulus one. Averaging this phase over the group gives the principal coefficient. The residue average is $\mu(G)/\phi(G)$, where $\mu$ is the polynomial Möbius function and $\phi(G)=|(\F[t]/G)^\times|$. Indeed, the additive character $B\mapsto e(AB/G)$ is primitive modulo $G$. Möbius inversion gives $\mathbf 1_{(B,G)=1}=\sum_{L\mid(B,G)}\mu(L)$. For $L\mid G$, summing over $B$ divisible by $L$ gives zero unless $L=G$, by primitivity. The surviving term is $\mu(G)$, which vanishes for nonsquarefree $G$. For the leading coefficients the average is $e(\beta t^j)$ if $|\beta|\le3^{-j-1}$. Otherwise, suppose the first nonzero digit of $\beta$ has index $i\le j$. The coefficient of $t^{i-1}$ is then among the freely varying leading coefficients, and its average vanishes. The shift by $t^j$ in the Fourier transform therefore gives the approximation
+\[
+ M_j(\alpha)
+ =3^j\frac{\mu(G)}{\phi(G)}\, e(-At^j/G)
+   \mathbf 1_{\{|\alpha-A/G|\le3^{-j-1}\}}.
+\]
+Call the frequencies where this approximation is nonzero its spectrum. It is the upper spectrum for the larger degree and the lower spectrum for the smaller one. For squarefree denominators the upper spectrum has one frequency per reduced fraction, obtained by retaining its first $n$ digits. The lower spectrum has three frequencies per reduced fraction. They are obtained by retaining its first $n-1$ digits and choosing the last digit freely. The lower sets are disjoint by uniqueness of the center, since $n-1\ge D+d$.
+
+\begin{lemma}
+Assume $D\ge2$. For $j=m,n$ and each frequency $\alpha$, we have $|\widehat a_j(\alpha)-M_j(\alpha)|^2\le j^2 3^{2j-D}$.
+\end{lemma}
+\begin{proof}
+To bound the error, expand the phase on the Hayes group in its multiplicative characters. The squared moduli of its Fourier coefficients sum to one. Hence their moduli sum to at most the square root of the group order. The order is $\phi(G)3^\ell\le3^{j-D}$. For each nonprincipal character, let $L(z,\chi)$ denote the series in (F1) and let $\Lambda(P^k)=\deg P$ for prime powers, with $\Lambda=0$ elsewhere. The coefficient of $z^j$ in $zL'(z,\chi)/L(z,\chi)$ is $\sum_{Q\in\mathcal M_j}\Lambda(Q)\chi(Q)$ by the Euler product and equals $-\sum_i\gamma_i^j$ by (F1). Its modulus is at most $(d+\ell-1)3^{j/2}$. The total weight of proper prime powers is at most $\sum_{r\le j/2}3^r\le(3/2)3^{j/2}$, since the polynomial zeta identity $\sum_{h\mid r}h|\mathcal P_h|=3^r$ gives $|\mathcal P_r|\le3^r/r$. Thus the error for the weighted prime sum is at most $j3^{j/2}$ because $d+\ell=j-D$ and $D\ge2$. For the principal character use the unrestricted von Mangoldt sum $3^j$. The proper powers obey the same estimate, and all degree-$j$ primes are coprime to $G$. Its weighted prime sum therefore differs from $3^j$ by at most $j3^{j/2}$ as well. It follows that
+\begin{equation}\label{eq:uniform-fourier}
+ |\widehat a_j(\alpha)-M_j(\alpha)|^2\le j^2 3^{2j-D}
+ \qquad(\alpha\in\widehat V).
+\end{equation}
+The bound also holds for denominator one.
+
+\end{proof}
+
+\section{The principal term and its lower bound}
+
+The product $M_nM_m$ vanishes off the upper spectrum. Each upper frequency belongs to the lower spectrum with the same center, since $3^{-n-1}\le3^{-m-1}$ and the center is unique. Take a frequency of the upper spectrum with center $A/G$. There the phase of the inverse transform of $M_n M_m$ at $x_F$ is $e(-AF/G)$. The two shifts $e(-At^j/G)$ together with $e(-\alpha x_F)$ give this phase because $\deg x_F<n$. Consequently the inverse transform equals
+\[
+ H(F)=Y S_D(F),\qquad
+ S_D(F)=\sum_{\substack{G\ \mathrm{monic}\\\deg G\le D}}
+     \frac{\mu(G)^2}{\phi(G)^2}
+       \sum_{\substack{A\bmod G\\(A,G)=1}}e(-AF/G).
+\]
+Every $x\in V$ arises from exactly one such $F$. The Ramanujan sums evaluated below are real, so the inverse is real throughout $V$.
+
+\begin{lemma}
+For $n\ge180$ and every $F\in\mathcal M_n$ we have $S_D(F)\ge1/8$ and $H(F)\ge X/24$ \decl{AdjacentDegreeExceptionalSet.Exceptional.truncated_singular_series_lower}.
+\end{lemma}
+\begin{proof}
+The inner sum factors over squarefree $G$ by the Chinese remainder theorem. For an irreducible factor $P$ of degree $r$ the sum is $3^r-1$ if $P\mid F$ and $-1$ otherwise, by additive orthogonality. Write $b_P$ for the resulting local coefficient after division by $(3^r-1)^2$. Thus $b_P=(3^r-1)^{-1}$ if $P\mid F$ and $b_P=-(3^r-1)^{-2}$ otherwise. The sum $S_D(F)$ keeps the terms of total degree at most $D$ in the expansion of $\prod_{\deg P\le D}(1+b_P)$.
+
+The whole product is at least $1/4$. Indeed the three linear factors contribute at least $(3/4)^3$. For degrees $r\ge2$ the sum of the possible losses $(3^r-1)^{-2}$ is at most $(9/8)^2\sum_{r\ge2} 3^{-r}/r\le27/256$, by $r|\mathcal P_r|\le3^r$. The product of these higher-degree factors is at least one minus that sum. The formal lower bound is $135/512>1/4$. To bound the omitted terms, weight a term of total degree $h$ by $2^h$ and take absolute values. The modulus of their sum is then at most
+\[
+ 2^{-D-1}\prod_{\deg P\le D}(1+|b_P|\,2^{\deg P})
+ \le 2^{-D-1}\exp(26+n/12).
+\]
+The loss terms contribute at most $(3/2)^2\sum_{r\ge1}(2/3)^r=9/2$ to the logarithm of the product. All divisor terms of degrees at most three contribute at most $\sum_{r=1}^3 3^r2^r/(3^r-1)$. For a divisor of degree $r\ge4$ use $2^r/(3^r-1)\le r/12$. This holds at $r=4$, and the left side decreases with $r$. These distinct divisors have total degree at most $n$. The first two bounds sum to less than $26$. Since $D+1\ge n/2$ and $2\ge\exp(1/2)$, the tail is at most $\exp(26-n/6)\le\exp(-4)<1/8$. The formal tail estimate uses $2^{-D}$, which doubles the last upper bound and still gives $2\exp(-4)<1/8$. This yields $S_D(F)\ge1/8$ and $H(F)\ge X/24$.
+
+\end{proof}
+
+\section{The mean-square error}
+
+The principal term $H(F)$ is now large for every target. It remains to show that the weighted count $n(n-1)R(F)$ stays close to $H(F)$ for most targets, and we do this by bounding the sum of the squared differences.
+
+\begin{lemma}
+For $n\ge180$, the sum of $(n(n-1)R(F)-H(F))^2$ over $F\in\mathcal M_n$ is at most $4n^3X^2\sqrt X$ \decl{AdjacentDegreeExceptionalSet.Exceptional.variance_bound_of_fourier_errors}.
+\end{lemma}
+\begin{proof}
+Parseval gives $\sum_\alpha|\widehat a_m(\alpha)|^2=X\sum_x|a_m(x)|^2\le mXY$, using $m|\mathcal P_m|\le Y$. The upper principal mass is
+\[
+ \sum_\alpha |M_n(\alpha)|^2
+ =X^2\sum_{\substack{G\ \mathrm{monic}\\\deg G\le D}}\frac{\mu(G)^2}{\phi(G)}
+ \le 5(D+1)X^2.
+\]
+For the last estimate, put $u_P=3^{\deg P}$. The generating series for the sum in degree $k$ is $\sum_{k\ge0}(\sum_{G\in\mathcal M_k}\mu(G)^2/\phi(G))z^k$. It equals
+\[
+ (1-z)^{-1}\prod_P
+ \left(1+\frac{z^{\deg P}-z^{2\deg P}}{u_P(u_P-1)}\right).
+\]
+The absolute values of the coefficients of the Euler product sum to at most $\exp(\sum_P2/[u_P(u_P-1)])\le\exp(3/2)<5$, since $\sum_Pu_P^{-2}\le1/2$. Here $2/(u(u-1))\le 3u^{-2}$ for $u\ge3$, and each $u_P\ge3$. Summing in degree gives the stated upper bound.
+
+Now expand
+\[
+ \widehat a_n\widehat a_m-M_n M_m
+ =(\widehat a_n-M_n)\widehat a_m + M_n(\widehat a_m-M_m).
+\]
+By Parseval and \eqref{eq:uniform-fourier}, the squared error summed over all targets is at most
+\[
+ \frac{2}{X}\left(
+   \frac{n^2X^2}{3^D}\,mXY+
+   \frac{m^2Y^2}{3^D}\,5(D+1)X^2
+ \right)
+ \le 4n^3 X^2\sqrt X .
+\]
+For the last step use $Y=X/3$, $m\le n$, $5(D+1)\le3n$, and $\sqrt X\le3\cdot3^D$.
+\end{proof}
+
+\section{Counting the zeros}
+For $n\ge180$, the preceding estimates give $H(F)\ge X/24$ on $\mathcal M_n$ and
+\[
+ \sum_{F\in\mathcal M_n}\big(n(n-1)R(F)-H(F)\big)^2
+ \le 4 n^3 X^2\sqrt X
+\]
+by the preceding lemma. On $E_n$ the summand is $H(F)^2$. Restricting the sum gives
+\[
+ |E_n|(X/24)^2\le 4n^3 X^2\sqrt X,
+ \qquad |E_n|\le 2304 n^3\sqrt X.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The $n$ coefficients below the leading term of $F$ are arbitrary. Thus $|E_n|\le|\mathcal M_n|=3^n$ for every $n$. With $X=3^n$ and $2\le n<180$, we have $\sqrt X\le 3^{90}$. Hence
+\[
+  X=\sqrt X\sqrt X\le3^{90}n^3\sqrt X.
+\]
+For $n\ge180$ the large-degree bound gives the same inequality. Since $|E_n|\le3^n$ trivially, taking the minimum completes the proof \decl{AdjacentDegreeExceptionalSet.exceptional_set_sqrt_bound}.
+\end{proof}
+
+\section*{Use of AI tools}
+The author chose the problem and the method of proof. Codex (OpenAI, GPT-6.2 Astra and GPT-6.2 Sol) traced the formal proof and drafted the manuscript. A separate Codex session (OpenAI, GPT-6.2 Sol) checked the statement, the estimates and the counting argument. Claude Code (Anthropic, Claude Opus 5.5) edited the prose. Blind reviews were provided by Claude Code (Anthropic, Claude Opus 5.5), Antigravity (Google, Gemini 4 Neon) and Codex (OpenAI, GPT-6.2 Astra). The author checked every step of the proof and every reference, and takes full responsibility for the content of the paper.
+
+\section*{Statements and declarations}
+\noindent\textbf{Competing interests.} The author has no competing interests.\par
+\noindent\textbf{Funding.} No funding was received for this work.\par
+\noindent\textbf{Data availability.} The Lean~4 formalization of Theorem~\ref{th:main} is available at \url{https://github.com/ryzfsu/polynomial-goldbach-exceptional-set}. The axioms of the main declaration are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.\par
+\begin{thebibliography}{9}
+\bibitem{BP} A.~O. Bender and P.~Pollack, \emph{On quantitative analogues of the Goldbach and twin prime conjectures over $\mathbb F_q[t]$}, preprint (2009), arXiv:0912.1702.
+\bibitem{Bombieri} E.~Bombieri, \emph{Counting points on curves over finite fields (d'apr\`es S.~A. Stepanov)}, S\'eminaire Bourbaki, 25\`eme ann\'ee (1972/1973), Exp. No.~430, Lecture Notes in Math., vol.~383, Springer, Berlin, 1974, pp.~234--241, \url{https://www.numdam.org/item/SB_1972-1973__15__234_0/}. MR0429903
+\bibitem{EH} G.~W. Effinger and D.~R. Hayes, \emph{Additive number theory of polynomials over a finite field}, Oxford Mathematical Monographs, Clarendon Press, Oxford, 1991, \url{https://doi.org/10.1093/oso/9780198535836.001.0001}. MR1143282
+\bibitem{G} O.~Gorodetsky, \emph{Mean values of arithmetic functions in short intervals and in arithmetic progressions in the large-degree limit}, Mathematika \textbf{66} (2020), no.~2, 373--394, \url{https://doi.org/10.1112/mtk.12032}. MR4130329
+\bibitem{P} P.~Pollack, \emph{The exceptional set in the polynomial Goldbach problem}, Int. J. Number Theory \textbf{7} (2011), no.~3, 579--591, \url{https://doi.org/10.1142/S1793042111004423}. MR2805568
+\bibitem{Rhin} G.~Rhin, \emph{R\'epartition modulo $1$ dans un corps de s\'eries formelles sur un corps fini}, Dissertationes Math. (Rozprawy Mat.) \textbf{95} (1972), 75~pp. MR0349612
+\bibitem{ZhangHayes} R.~Zhang, \emph{An elementary proof of a square-root bound for Hayes characters}, preprint (2026), \href{https://doi.org/10.5281/zenodo.24936052}{doi:10.5281/zenodo.24936052}.
+\end{thebibliography}
+\end{document}

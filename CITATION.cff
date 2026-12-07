@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript when using this formalization."
+type: software
+title: "An exceptional set for sums of polynomial primes of adjacent degrees"
+authors:
+  - family-names: Zhang
+    given-names: Ruiyi
+repository-code: "https://github.com/ryzfsu/polynomial-goldbach-exceptional-set"
+preferred-citation:
+  type: manuscript
+  title: "An exceptional set for sums of polynomial primes of adjacent degrees"
+  authors:
+    - family-names: Zhang
+      given-names: Ruiyi
+  year: 2026
