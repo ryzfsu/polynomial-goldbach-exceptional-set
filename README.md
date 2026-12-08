@@ -3,6 +3,9 @@
 Ruiyi Zhang
 
 DOI: [10.5281/zenodo.24946072](https://doi.org/10.5281/zenodo.24946072)  
+Lean (Palomar): [PALOMAR-2026-12-08-000014](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000014), verified at commit
+[`91ff3d1dcba81276905d40a125658dbd181f2ac3`](https://github.com/ryzfsu/polynomial-goldbach-exceptional-set/tree/91ff3d1dcba81276905d40a125658dbd181f2ac3) of the `palomar` branch
+(its Lean files are identical to [`lean/`](lean/) on `main`)  
 Lean: [source and build instructions](lean/README.md).
 
 The paper counts the exceptions to an adjacent-degree prime sum over the field with three elements. The Lean formalization proves the bound with explicit constants for every degree in the theorem.
@@ -18,6 +21,8 @@ For each integer $`n \ge 2`$, let $`E_n`$ be the set of monic polynomials $`F`$ 
 ```
 
 ## Lean
+
+The Palomar registry entry [PALOMAR-2026-12-08-000014](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000014) registers commit 91ff3d1dcba81276905d40a125658dbd181f2ac3 of the `palomar` branch.
 
 The formalization uses Lean 4.35.0 and the Mathlib revision pinned in the manifest. Build instructions are in the [Lean package](lean/). The main theorem depends on `propext`, `Classical.choice`, and `Quot.sound`.
 
